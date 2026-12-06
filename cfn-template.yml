@@ -3,6 +3,10 @@ AWSTemplateFormatVersion: "2010-09-09"
 Description: Kittens Carousel Static Website on EC2 using CloudFormation by Yazen Albu
 
 Parameters:
+  SshCidr:
+    Type: String
+    Description: Trusted operator IPv4 address with a /32 prefix
+    AllowedPattern: '([0-9]{1,3}\.){3}[0-9]{1,3}/32'
   KeyName:
     Description: Name of an existing EC2 KeyPair to SSH into the instance
     Type: AWS::EC2::KeyPair::KeyName
@@ -20,7 +24,7 @@ Resources:
         - IpProtocol: tcp
           FromPort: 22
           ToPort: 22
-          CidrIp: 0.0.0.0/0
+          CidrIp: !Ref SshCidr
         - IpProtocol: tcp
           FromPort: 80
           ToPort: 80
